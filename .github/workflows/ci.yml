@@ -50,10 +50,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
+      # maturin develop needs a virtualenv: create one in the checkout.
       - name: Build and install the extension in place
         run: |
-          python -m pip install --upgrade pip
-          python -m pip install maturin pytest
-          python -m maturin develop
+          python -m venv .venv
+          .venv/bin/python -m pip install --upgrade pip
+          .venv/bin/python -m pip install maturin pytest
+          .venv/bin/python -m maturin develop
+        shell: bash
       - name: Run the suite
-        run: python -m pytest tests -p no:cacheprovider -q
+        run: |
+          .venv/bin/python -m pytest tests -p no:cacheprovider -q
+        shell: bash
