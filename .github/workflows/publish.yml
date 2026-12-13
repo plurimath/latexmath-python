@@ -4,8 +4,8 @@ name: Publish to PyPI
 # registration on pypi.org for project `latexmath`, workflow `publish.yml`,
 # environment `pypi`. No API token. Manual dispatch only.
 #
-# Wheels only: each platform wheel vendors the native library built from
-# the pinned core by wheels.yml; an sdist could not load it.
+# Wheels only: each platform wheel carries the PyO3 extension compiled
+# from the pinned engine by wheels.yml; an sdist could not load it.
 #
 # The audit job installs the PUBLISHED release from PyPI on every
 # platform and checks it is this commit's version.
@@ -62,7 +62,7 @@ jobs:
           import importlib.metadata as m
           import pathlib
           import re
-          files = [pathlib.Path(p) for p in ("pyproject.toml", "setup.py")]
+          files = [pathlib.Path("pyproject.toml")]
           want = next(
               found.group(1)
               for found in (
