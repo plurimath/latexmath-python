@@ -14,7 +14,7 @@
   "boundary": "legacy raw tree with slice wires, and the portable model codec, both produced by the pinned engine",
   "engine": {
     "repository": "https://github.com/plurimath/latexmath-rs",
-    "revision": "c3ac06dd132139baa4c5e9772df0b0a9ce4f6dfb",
+    "revision": "bc4a3fbdd6db1c01eb028dfe25b3d2cad904bfe4",
     "binding": "PyO3 extension module latexmath._latexmath_native (python-extension feature)"
   }
 }
