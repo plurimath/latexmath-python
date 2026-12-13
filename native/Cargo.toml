@@ -12,7 +12,7 @@ crate-type = ["cdylib"]
 [dependencies]
 # The engine with its PyO3 bindings, pinned to the engine revision the
 # wheel ships; bumped with the engine's release train.
-latexmath = { git = "https://github.com/plurimath/latexmath-rs", rev = "c3ac06dd132139baa4c5e9772df0b0a9ce4f6dfb", features = ["python-extension"] }
+latexmath = { git = "https://github.com/plurimath/latexmath-rs", rev = "bc4a3fbdd6db1c01eb028dfe25b3d2cad904bfe4", features = ["python-extension"] }
 # The module macro and types this crate names; abi3 keeps one wheel per
 # platform serving every Python >= 3.10 (pyproject's floor).
 pyo3 = { version = "0.29", features = ["extension-module", "abi3-py310"] }
